@@ -1,0 +1,36 @@
+[package]
+name = "savepes"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Zero-friction clipboard sanitizer — a lightweight Windows security daemon"
+license = "MIT"
+repository = "https://github.com/USER/savepes"
+keywords = ["clipboard", "security", "daemon", "windows"]
+categories = ["gui", "os::windows-apis"]
+
+[dependencies]
+egui        = "0.33"
+eframe      = "0.33"
+arboard     = "3.5"
+tray-icon   = "0.14"
+image       = "0.25"
+windows     = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input",
+] }
+crossbeam   = "0.8"
+parking_lot = "0.12"
+embed-resource = "2.5"
+
+[build-dependencies]
+embed-resource = "2.5"
+
+[profile.release]
+opt-level     = "z"
+lto           = true
+codegen-units = 1
+panic         = "abort"
+strip         = true
+incremental   = false
